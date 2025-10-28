@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-inter: 'Inter', system-ui, sans-serif;
+    --font-playfair: 'Playfair Display', serif;
+  }
+
+  * {
+    @apply border-gray-200;
+  }
+
+  body {
+    @apply bg-white text-gray-900 antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
+  }
+
+  .btn-primary {
+    @apply bg-black hover:bg-gray-800 text-white font-semibold py-4 px-8 rounded-none transition-all duration-300 uppercase tracking-wider text-sm border-2 border-black hover:shadow-xl;
+  }
+
+  .btn-secondary {
+    @apply bg-white hover:bg-black text-black hover:text-white font-semibold py-4 px-8 rounded-none border-2 border-black transition-all duration-300 uppercase tracking-wider text-sm;
+  }
+
+  .btn-outline {
+    @apply bg-transparent hover:bg-black text-black hover:text-white font-semibold py-4 px-8 rounded-none border-2 border-black transition-all duration-300 uppercase tracking-wider text-sm;
+  }
+
+  .card {
+    @apply bg-white rounded-none border-2 border-black hover:shadow-2xl transition-all duration-500 overflow-hidden;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-4 border-2 border-gray-300 rounded-none focus:border-black transition-all duration-200 outline-none bg-white;
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold text-black mb-6 uppercase tracking-tight font-display;
+  }
+
+  .section-subtitle {
+    @apply text-lg md:text-xl text-gray-600 mb-12 font-light tracking-wide;
+  }
+
+  .premium-border {
+    @apply border-t-4 border-black;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply text-black;
+  }
+
+  .bg-gradient-primary {
+    @apply bg-black;
+  }
+
+  .shine-effect {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.3) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shine 3s ease-in-out infinite;
+  }
+}
+
+/* Premium Hover Effects */
+.premium-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-hover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: black;
+  transform: translateX(-100%);
+  transition: transform 500ms ease-out;
+}
+
+.premium-hover:hover::before {
+  transform: translateX(0);
+}
+
+.premium-hover > * {
+  position: relative;
+  z-index: 10;
+}
+
+/* Elegant Line Decoration */
+.elegant-line {
+  position: relative;
+}
+
+.elegant-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 6rem;
+  height: 0.25rem;
+  background-color: black;
+}
